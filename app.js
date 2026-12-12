@@ -107,33 +107,6 @@ function applyConfig() {
   });
 }
 
-function setupDockMagnification() {
-  const dock = document.getElementById("socials");
-  const items = dock.querySelectorAll(".icon-button, .handle");
-
-  function resetMagnification() {
-    items.forEach((item) => {
-      item.style.removeProperty("--dock-scale");
-      item.style.removeProperty("--dock-shift");
-    });
-  }
-
-  dock.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch") return;
-
-    const dockLeft = dock.getBoundingClientRect().left;
-    items.forEach((item) => {
-      const center = dockLeft + item.offsetLeft - dock.scrollLeft + item.offsetWidth / 2;
-      const distance = Math.abs(event.clientX - center);
-      const scale = 1 + 0.52 * Math.exp(-(distance ** 2) / (2 * 60 ** 2));
-      item.style.setProperty("--dock-scale", scale.toFixed(3));
-      item.style.setProperty("--dock-shift", `${((1 - scale) * 36).toFixed(1)}px`);
-    });
-  });
-
-  dock.addEventListener("pointerleave", resetMagnification);
-}
-
 function setupCredits() {
   const toggle = document.getElementById("credits-toggle");
   const close = document.getElementById("credits-close");
@@ -160,5 +133,4 @@ function setupCredits() {
 }
 
 applyConfig();
-setupDockMagnification();
 setupCredits();

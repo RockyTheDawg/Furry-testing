@@ -100,12 +100,12 @@ a {
   max-width: calc(100vw - max(24px, env(safe-area-inset-left)) - max(24px, env(safe-area-inset-right)));
   padding: 8px 12px 10px;
   overflow-x: auto;
-  border: 1px solid rgba(255, 255, 255, 0.62);
+  border: 0;
   border-radius: 24px;
-  background: rgba(255, 248, 238, 0.68);
-  box-shadow: 0 12px 34px rgba(67, 45, 37, 0.2), inset 0 1px rgba(255, 255, 255, 0.7);
-  -webkit-backdrop-filter: blur(18px) saturate(1.25);
-  backdrop-filter: blur(18px) saturate(1.25);
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   transform: translateX(-50%);
 }
 
@@ -131,23 +131,13 @@ a {
   text-align: center;
   text-decoration: none;
   text-shadow: 0 0 2px #f3e1d5, 0 0 4px #f3e1d5;
-  transform: translateY(var(--dock-shift, 0px)) scale(var(--dock-scale, 1));
-  transform-origin: center bottom;
-  transition: transform 190ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 160ms ease;
-  will-change: transform;
+  transition: background-color 160ms ease;
 }
 
 .icon-button:hover,
 .handle:hover {
   background: rgba(255, 255, 255, 0.56);
   text-decoration: none;
-}
-
-.icon-button:focus-visible,
-.handle:focus-visible {
-  --dock-scale: 1.2;
-  --dock-shift: -7px;
-  z-index: 2;
 }
 
 svg {
