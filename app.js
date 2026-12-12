@@ -59,8 +59,6 @@ function applyConfig() {
     socials.append(link);
   });
 
-  const contacts = document.getElementById("contacts");
-  contacts.innerHTML = "";
   siteConfig.contacts.forEach((item) => {
     const pill = document.createElement(item.url ? "a" : "button");
     pill.className = "handle";
@@ -77,23 +75,27 @@ function applyConfig() {
     pill.innerHTML = item.image
       ? `<span class="handle-icon" style="--icon-image: url('${item.image}')" aria-hidden="true"></span>`
       : icon(item.icon);
-    const label = document.createElement("span");
-    label.textContent = item.value;
-    pill.append(label);
+    const name = document.createElement("span");
+    name.className = "handle-name";
+    name.textContent = item.label;
+    const value = document.createElement("span");
+    value.className = "handle-value";
+    value.textContent = item.value;
+    pill.append(name, value);
 
     if (!item.url) {
       let resetLabel;
       pill.addEventListener("click", async () => {
         await navigator.clipboard.writeText(item.copyValue || item.value);
         clearTimeout(resetLabel);
-        label.textContent = "Copied!";
+        value.textContent = "Copied!";
         resetLabel = setTimeout(() => {
-          label.textContent = item.value;
+          value.textContent = item.value;
         }, 1200);
       });
     }
 
-    contacts.append(pill);
+    socials.append(pill);
   });
 
   const credits = document.getElementById("credits");
@@ -103,6 +105,33 @@ function applyConfig() {
     item.textContent = line;
     credits.append(item);
   });
+}
+
+function setupDockMagnification() {
+  const dock = document.getElementById("socials");
+  const items = dock.querySelectorAll(".icon-button, .handle");
+
+  function resetMagnification() {
+    items.forEach((item) => {
+      item.style.removeProperty("--dock-scale");
+      item.style.removeProperty("--dock-shift");
+    });
+  }
+
+  dock.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") return;
+
+    const dockLeft = dock.getBoundingClientRect().left;
+    items.forEach((item) => {
+      const center = dockLeft + item.offsetLeft - dock.scrollLeft + item.offsetWidth / 2;
+      const distance = Math.abs(event.clientX - center);
+      const scale = 1 + 0.52 * Math.exp(-(distance ** 2) / (2 * 60 ** 2));
+      item.style.setProperty("--dock-scale", scale.toFixed(3));
+      item.style.setProperty("--dock-shift", `${((1 - scale) * 36).toFixed(1)}px`);
+    });
+  });
+
+  dock.addEventListener("pointerleave", resetMagnification);
 }
 
 function setupCredits() {
@@ -131,4 +160,5 @@ function setupCredits() {
 }
 
 applyConfig();
+setupDockMagnification();
 setupCredits();
