@@ -94,8 +94,9 @@ a {
   left: 50%;
   bottom: max(12px, env(safe-area-inset-bottom));
   display: flex;
-  align-items: flex-end;
+  align-items: stretch;
   justify-content: center;
+  gap: 2px;
   width: max-content;
   max-width: calc(100vw - max(24px, env(safe-area-inset-left)) - max(24px, env(safe-area-inset-right)));
   padding: 8px 12px 10px;
@@ -111,15 +112,17 @@ a {
 
 .icon-button,
 .handle {
-  display: flex;
+  display: grid;
   flex: 0 0 clamp(58px, 8vw, 76px);
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
+  grid-template-rows: 32px 28px 34px;
+  align-content: center;
+  align-items: end;
+  justify-items: center;
+  gap: 2px;
   min-width: 0;
-  min-height: 76px;
-  padding: 8px 4px;
+  height: 108px;
+  min-height: 108px;
+  padding: 4px;
   border: 0;
   border-radius: 16px;
   color: var(--social-ink);
@@ -252,9 +255,7 @@ svg {
   .link-stack { padding: 6px 6px 8px; }
   .icon-button,
   .handle {
-    flex-basis: clamp(48px, 14vw, 64px);
-    min-height: 70px;
-    padding: 6px 2px;
+    flex-basis: clamp(40px, 13vw, 64px);
     font-size: 11px;
   }
   .background {
