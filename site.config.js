@@ -1,5 +1,6 @@
 const siteConfig = {
   name: "ROCKY!",
+  pageTitle: 'Rocky "Rocks" TheDog Page!',
   logoText: "Rocky",
   backgroundImage: "assets/rocky-dr-pepper-banner.png",
   profileImage: "",
