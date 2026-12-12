@@ -25,7 +25,7 @@ function setText(id, value) {
 }
 
 function applyConfig() {
-  document.title = siteConfig.name || "Personal links";
+  document.title = siteConfig.pageTitle || siteConfig.name || "Personal links";
   document.documentElement.style.setProperty("--accent", siteConfig.accent || "#ffd166");
   document.getElementById("background").src = siteConfig.backgroundImage || "assets/rocky-dr-pepper-banner.png";
 
