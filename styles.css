@@ -126,7 +126,7 @@ a {
   border: 0;
   border-radius: 16px;
   color: var(--social-ink);
-  background: rgba(255, 255, 255, 0);
+  background: transparent;
   font: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -134,13 +134,26 @@ a {
   text-align: center;
   text-decoration: none;
   text-shadow: 0 0 2px #f3e1d5, 0 0 4px #f3e1d5;
-  transition: background-color 160ms ease;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
-.icon-button:hover,
-.handle:hover {
-  background: rgba(255, 255, 255, 0.56);
+.link-stack .icon-button:hover,
+.link-stack .icon-button:active,
+.link-stack .icon-button:focus,
+.link-stack .handle:hover,
+.link-stack .handle:active,
+.link-stack .handle:focus {
+  color: var(--social-ink);
+  background: transparent;
+  box-shadow: none;
+  outline: none;
   text-decoration: none;
+}
+
+.link-stack ::selection {
+  color: inherit;
+  background-color: transparent;
 }
 
 svg {
@@ -184,9 +197,10 @@ svg {
 }
 
 .credits-toggle {
-  position: absolute;
+  position: fixed;
+  z-index: 5;
   right: max(18px, env(safe-area-inset-right));
-  top: max(12px, env(safe-area-inset-top));
+  bottom: max(12px, env(safe-area-inset-bottom));
   min-height: 48px;
   padding: 0;
   font: inherit;
@@ -247,6 +261,9 @@ svg {
     padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(var(--dock-space), env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   }
   .identity { min-height: calc(100svh - 24px - var(--dock-space)); }
+  .credits-toggle {
+    bottom: calc(var(--dock-space) + env(safe-area-inset-bottom));
+  }
 }
 
 @media (max-width: 520px) {
