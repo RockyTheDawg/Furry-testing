@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <script src="js/loading.js"></script>
+    <meta name="title" content="FurMeet">
+    <meta name="description" content="Find FurMeets near you!">
+    <meta name="author" content="SkylerBanditFox, ADD YOUR NAME HERE">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="furry, meetup, social, event, therian, gathering, convention, fursuit, community, club">
+    <link rel="icon" id="icon" type="image/png" sizes="16x16" href="img/logo.png">
+    <link rel="icon" id="icon-big" type="image/png" sizes="32x32" href="img/logo.png">
+    <img id="logo" src="img/logo.png" alt="FurMeet Logo">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mobile-style.css" media="(max-width: 600px)">
+    <link rel="stylesheet" href="css/tablet-style.css" media="(min-width: 601px) and (max-width: 1023px)">
+    <link rel="stylesheet" href="css/tv-style.css" media="(min-width: 1600px)">
+    <title id="EventName">[Meet Name]</title>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="groups.html">Browse Groups</a></li>
+            <li class="MenuRight"><button type="button" onclick="window.location.href='login.html';">Log In/Sign Up </button></li>
+            <!-- only display if no cookie and login clicked-->
+            <div id="login-menu" style="display:none;">
+                <form>
+                    <input type="text" name="username" placeholder="Username">
+                    <input type="password" name="password" placeholder="Password">
+                    <button type="submit">Log In</button>
+                </form>
+                <button type="button" onclick="document.getElementById('login-menu').style.display='none';">Cancel</button>
+            </div>
+            <!--Hidden until logged in-->
+            <div id="user-menu" style="display:none;">
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="logout.html">Log Out</a></li>
+            </div>
+        </ul>
+    </nav>
+
+
+        <main>
+            <h1 id="EventName">[Meet Name]</h1>
+                <div class="EventBoxDetail">
+                    <img class="EventImageDetail" id="eventimg" src="img/event-placeholder.jpeg" alt="Group Image">
+                    <p class="EventBold">Furs attending: <span id="EventMembers">10</span></p>
+                    <table class="EventTable">
+                        <tr>
+                            <td class="EventBold">Location:</td>
+                            <td id="EventLocation">[Location]</td>
+                        </tr>
+                        <tr>
+                            <td class="EventBold">Time</td>
+                            <td id="EventTime">[Time]</td>
+                        </tr>
+                        <tr>
+                            <td class="EventBold">Dates:</td>
+                            <td id="EventDate">[Date]</td>
+                        </tr>
+                        <tr>
+                            <td class="EventBold">Cost</td>
+                            <td id="EventCost">[cost]</td>
+                        </tr>
+                    </table>
+
+                    <p class="EventDesc" id="EventLongDesc">A one paragraph description of the meet goes here</p>
+                    <div class="Map">
+                        <iframe id="EventMap" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019123456789!2d-122.419415484681!3d37.774929779759!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c1234567%3A0x123456789abcdef!2sSan+Francisco%2C+CA!5e0!3m2!1sen!2sus!4v1234567890123" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                <!-- Should only display if user is logged in-->
+                <div class="CommentsSection">
+                    <h2>Comments</h2>
+                    <table class="CommentItem">
+                        <tr>
+                            <th>[User]</th>
+                            <th>[TimeStamp]</th>
+                        </tr>
+                        <tr>
+                            <td colspan="2">[Comment]</td>
+                        </tr>
+                    </table>
+                        
+                    </div>
+                    <form id="CommentForm">
+                        <textarea id="CommentText" placeholder="Write a comment..."></textarea>
+                        <button type="submit">Post Comment</button>
+                    </form>
+                </div>
+
+                <div class="MoreClicker">
+                    <button type="button" id="back" a href="javascript:history.back()">Back</a></button>
+                    <button type="button" id="attend">Attend</button>
+                    <button type="button" id="leave">Leave</button> <!-- Only displays if user is attending -->
+                    <button type="button" id="edit">Edit</button> <!-- Only displays if user is owner, site-admin or mod -->
+                    
+                </div>
+        </main>
+    </div>
+
+
+    <footer>
+        <p>&copy; 2026 FurMeet. All rights reserved.</p>
+        <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="faq.html">Safety Guidelines</a></li>
+        </ul>
+        <p>FurMeet and its authors are not affiliated with any of the events listed on this site.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+nav > ul {
+    gap: 1rem;
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
+}
+
+main {
+    width: calc(100% - 2.5rem);
+    margin: 2.5rem auto;
+}
+
+#EventQuickSearch > input[type="text"] {
+    width: min(24rem, 65%);
+}
+
+#EventQuickSearch section label {
+    margin-right: 0.65rem;
+}
