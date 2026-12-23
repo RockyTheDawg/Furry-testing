@@ -1,0 +1,30 @@
+:root {
+    --content-width: 1500px;
+}
+
+body {
+    font-size: 1.15rem;
+}
+
+nav > ul {
+    min-height: 5rem;
+}
+
+main {
+    margin-top: 4rem;
+    margin-bottom: 4rem;
+}
+
+#EventQuickSearch {
+    padding: 2rem;
+}
+
+#EventQuickSearch > input[type="text"] {
+    width: min(38rem, 70%);
+}
+
+#upcoming-container,
+#recent-activity-container {
+    min-height: 9rem;
+    padding: 1.75rem;
+}
