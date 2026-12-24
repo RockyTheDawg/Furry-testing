@@ -10,7 +10,6 @@
     <meta name="keywords" content="furry, meetup, social, event, therian, gathering, convention, fursuit, community, club">
     <link rel="icon" id="icon" type="image/png" sizes="16x16" href="img/logo.png">
     <link rel="icon" id="icon-big" type="image/png" sizes="32x32" href="img/logo.png">
-    <img id="logo" src="img/logo.png" alt="FurMeet Logo"> 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/mobile-style.css" media="(max-width: 600px)">
     <link rel="stylesheet" href="css/tablet-style.css" media="(min-width: 601px) and (max-width: 1023px)">
@@ -20,6 +19,7 @@
 <body>
     <nav>
         <ul>
+            <li><a href="index.html"><img id="logo" src="img/logo.png" alt="FurMeet Logo"></a></li>
             <li><a href="index.html">Home</a></li>
             <li><a href="groups.html">Browse Groups</a></li>
             <li class="MenuRight"><button type="button" onclick="window.location.href='login.html';">Log In/Sign Up </button></li>
@@ -42,39 +42,44 @@
 
     <main>
         <h1>Find local FurMeets near you!</h1>
-        <form id="EventQuickSearch" action="/search" method="get">
-            <input type="text" name="location" placeholder="Enter your location">
-            <button type="submit">Search</button>
-            <section>
+        <form id="EventQuickSearch">
+            <div class="search-row">
+                <label>Location <input type="text" name="location" placeholder="ZIP, area code, town or state"></label>
+                <button type="submit">Search</button>
+            </div>
+            <div class="filter-grid">
+                <label>Distance <select name="distance"><option value="0">Any distance</option><option value="5">5 miles</option><option value="10">10 miles</option><option value="25">25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option><option value="250">250 miles</option></select></label>
+                <label>Region <select name="region"><option value="">All regions</option><option>North America</option><option>South America</option><option>Europe</option><option>Asia</option><option>Africa</option><option>Oceania</option><option>Antarctica</option></select></label>
+                <label>Country <input type="text" name="country" placeholder="Any country"></label>
+                <label>State / territory <input type="text" name="state" placeholder="Any state or territory"></label>
+            </div>
+            <section aria-label="Quick filters">
                 <p>Quick filters</p>
-                <input type="checkbox" name="fursuit" id="fursuit">
-                <label for="fursuit">🐾 Fursuit Friendly</label>
-                <input type="checkbox" name="convention" id="convention">
-                <label for="convention">Convention</label>
-                <input type="checkbox" name="Free" id="free">
-                <label for="free">Free to attend</label>
-                <input type="checkbox" name="FamilyFriendly" id="FamilyFriendly">
-                <label for="FamilyFriendly">👨‍👩‍👧‍👦 Family Friendly</label>
-                <input type="checkbox" name="Adult" id="Adult">
-                <label for="Adult">🔞 18+ Only</label>
+                <div class="quick-options">
+                    <label><input type="checkbox" name="fursuit"> 🐾 Fursuit Friendly</label>
+                    <label><input type="checkbox" name="convention"> Convention</label>
+                    <label><input type="checkbox" name="Free"> Free to attend</label>
+                    <label><input type="checkbox" name="FamilyFriendly"> Family Friendly</label>
+                    <label><input type="checkbox" name="Adult"> 18+ Only</label>
+                </div>
             </section>
-
-            <section>
-                <p>results will appear here</p>
+            <section aria-label="Search results">
+                <p id="search-status" role="status">Results will appear here.</p>
                 <ul id="results"></ul>
             </section>
         </form>
-
-            <li><a href="faq.html">Safety Guidelines</a></li>
-            <h2>Upcoming FurMeets</h2>
-            <p>view all -&gt; /upcoming</p>
+        <section class="home-section" id="upcoming-events">
+            <div class="section-heading">
+                <h2>Upcoming FurMeets</h2>
+                <a id="view-upcoming" href="#upcoming-container">View all upcoming →</a>
+            </div>
             <div id="upcoming-container">
-                <p>Upcoming FurMeets near $[your location]</p>
+                <p>Upcoming FurMeets near you</p>
                 <ul id="upcoming"></ul>
             </div>
         </section>
 
-        <section>
+        <section class="home-section">
             <h2>Recent Activity</h2>
             <div id="recent-activity-container">
                 <p>Three posts ordered by dateTime</p>
@@ -94,5 +99,6 @@
         </ul>
         <p>FurMeet and its authors are not affiliated with any of the events listed on this site.</p>
     </footer>
+    <script src="js/search.js"></script>
 </body>
 </html>
