@@ -8,11 +8,34 @@
   const upcoming = document.getElementById('upcoming');
   const norm = value => String(value || '').trim().toLowerCase();
   const coords = e => Number.isFinite(e.latitude) && Number.isFinite(e.longitude);
-  function miles(a,b) {
+  function prefersMiles() {
+    try {
+      const system = Intl.DateTimeFormat().resolvedOptions().locale;
+      const language = navigator.language || system;
+      for (const tag of [language, system]) {
+        const preference = tag.match(/-ms-(metric|ussystem|uksystem)\b/i);
+        if (preference) return preference[1].toLowerCase() !== 'metric';
+      }
+      const locale = new Intl.Locale(language);
+      const region = locale.region || new Intl.Locale(system).region || locale.maximize().region;
+      return ['US', 'GB', 'LR', 'MM'].includes(region);
+    } catch {
+      return false;
+    }
+  }
+  const useMiles = prefersMiles();
+  const distance = form.elements.namedItem('distance');
+  for (const option of distance.options) {
+    if (option.value !== '0') {
+      option.textContent = option.value + (useMiles ? ' miles' : ' km');
+    }
+  }
+  const earthRadius = useMiles ? 3958.8 : 6371;
+  function distanceBetween(a,b) {
     const rad = n => n * Math.PI / 180;
     const x = Math.sin(rad(b.latitude-a.latitude)/2)**2 +
       Math.cos(rad(a.latitude))*Math.cos(rad(b.latitude))*Math.sin(rad(b.longitude-a.longitude)/2)**2;
-    return 3958.8 * 2 * Math.asin(Math.sqrt(Math.min(1,x)));
+    return earthRadius * 2 * Math.asin(Math.sqrt(Math.min(1,x)));
   }
   function render(list, target) {
     target.replaceChildren();
@@ -40,7 +63,7 @@
       (!region || norm(e.region) === region) &&
       (!country || norm(e.country).includes(country)) &&
       (!state || norm(e.state).includes(state)) &&
-      (radius ? coords(e) && miles(origin,e)<=radius : !q || fields(e).some(v=>v.includes(q))) &&
+      (radius ? coords(e) && distanceBetween(origin, e) <= radius : !q || fields(e).some(v=>v.includes(q))) &&
       tags.every(k=>Array.isArray(e.tags) && e.tags.includes(k)));
     render(matches,results);
     status.textContent = matches.length + ' matching FurMeet(s).';
