@@ -30,64 +30,71 @@
 }());
 
 
-/* Main menu login slide-out; static UI only, no credential transmission. */
+/* Demo account UI only: never store or transmit passwords. */
 document.addEventListener('DOMContentLoaded', () => {
+    const key = 'furmeet-demo-user';
+    let user = '';
+    try { user = localStorage.getItem(key) || ''; } catch (_) {}
     const old = document.querySelector('nav .MenuRight > button');
     const legacy = document.querySelector('nav #login-menu');
-    if (!old || !legacy) return;
-    const item = old.parentElement;
-    item.classList.add('login-slide');
-    const form = document.createElement('form');
-    form.method = 'post';
-    form.className = 'login-slide-form';
-    form.innerHTML = '<div id="login-fields" class="login-slide-fields" hidden>' +
-        '<input type="email" name="email" aria-label="Email" placeholder="Email" autocomplete="username" required disabled>' +
-        '<input type="password" name="password" aria-label="Password" placeholder="Password" autocomplete="current-password" required disabled>' +
-        '<a class="login-signup" href="signup.html">Sign up</a>' +
-        '<button type="button" class="login-cancel">Cancel</button></div>';
-    const fields = form.firstElementChild;
-    const inputs = [...fields.querySelectorAll('input')];
-    old.removeAttribute('onclick');
-    old.type = 'button';
-    old.textContent = 'Login/Signup';
-    old.setAttribute('aria-controls', 'login-fields');
-    old.setAttribute('aria-expanded', 'false');
-    form.append(old);
-    item.append(form);
-    legacy.remove();
-    const status = document.createElement('p');
-    status.className = 'login-status';
-    status.setAttribute('role', 'status');
-    status.hidden = true;
-    item.append(status);
-
-    function setOpen(open) {
-        fields.hidden = !open;
-        item.classList.toggle('login-open', open);
-        inputs.forEach(input => { input.disabled = !open; });
-        old.type = open ? 'submit' : 'button';
-        old.textContent = open ? 'Submit' : 'Login/Signup';
-        old.setAttribute('aria-expanded', String(open));
-        status.hidden = true;
-        status.textContent = '';
-        if (open) inputs[0].focus();
-        else { form.reset(); old.focus(); }
-    }
-    old.addEventListener('click', event => {
-        if (fields.hidden) { event.preventDefault(); setOpen(true); }
-    });
-    fields.querySelector('.login-cancel').addEventListener('click', () => setOpen(false));
-    form.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !fields.hidden) {
-            event.preventDefault();
-            setOpen(false);
+    const userMenu = document.querySelector('nav #user-menu');
+    if (old) {
+        const item = old.parentElement;
+        item.classList.add('auth-nav');
+        item.replaceChildren();
+        if (legacy) legacy.remove();
+        if (userMenu) userMenu.remove();
+        function link(label, href) {
+            const a = document.createElement('a');
+            a.textContent = label; a.href = href; item.append(a);
         }
+        if (user) {
+            link('Profile', 'userProfile.html');
+            const logout = document.createElement('button');
+            logout.type = 'button'; logout.textContent = 'Log out';
+            logout.addEventListener('click', () => {
+                try { localStorage.removeItem(key); } catch (_) {}
+                location.href = 'index.html';
+            });
+            item.append(logout);
+        } else {
+            link('Log in', 'login.html'); link('Sign up', 'signup.html');
+        }
+    }
+    const form = document.querySelector('.auth-form');
+    if (!form) return;
+    const fields = [...form.querySelectorAll('input')];
+    const notice = document.querySelector('#leave-notice');
+    const status = document.querySelector('#auth-status');
+    let destination = 'index.html', leaving = false;
+    const dirty = () => fields.some(input => input.value.length > 0);
+    function guard(event) {
+        if (dirty() && !leaving) { event.preventDefault(); event.returnValue = ''; }
+    }
+    window.addEventListener('beforeunload', guard);
+    document.addEventListener('click', event => {
+        const a = event.target.closest('a[href]');
+        if (!a || !dirty() || leaving || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault(); destination = a.href;
+        notice.hidden = false; notice.querySelector('button').focus();
+    });
+    notice.querySelector('[data-stay]').addEventListener('click', () => {
+        notice.hidden = true; fields[0].focus();
+    });
+    notice.querySelector('[data-discard]').addEventListener('click', () => {
+        leaving = true; form.reset(); location.href = destination;
     });
     form.addEventListener('submit', event => {
         event.preventDefault();
-        if (fields.hidden) return;
-        inputs[1].value = '';
-        status.textContent = 'Sign-in is not connected in this testing site yet.';
-        status.hidden = false;
+        const username = fields[0].value.trim();
+        if (!username || !fields[1].value.trim()) {
+            status.textContent = 'Enter a username and password.'; return;
+        }
+        if (fields[2] && fields[1].value !== fields[2].value) {
+            status.textContent = 'Passwords do not match.'; fields[2].focus(); return;
+        }
+        try { localStorage.setItem(key, username); }
+        catch (_) { status.textContent = 'Browser storage is unavailable. Enable it to continue.'; return; }
+        leaving = true; form.reset(); location.href = 'index.html';
     });
 });
