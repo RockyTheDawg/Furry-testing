@@ -2,7 +2,7 @@
 
 FurMeet aims to help people in the furry community find local meetups, conventions and groups. This repository is a place to try changes before they reach the official FurMeet project.
 
-[Visit the testing site](https://rockythedawg.github.io/Furry-testing/) · [About FurMeet](https://rockythedawg.github.io/Furry-testing/about.html)
+[Visit the testing site](https://rockythedawg.github.io/Furry-testing/) · [About FurMeet](https://rockythedawg.github.io/Furry-testing/Frontend/about.html)
 
 **Use fictional details when testing.** The site is a prototype. Live event listings and account services may be unavailable. Never enter a real password.
 
@@ -21,3 +21,11 @@ From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and
 ## Contributing
 
 Keep changes focused on FurMeet testing. Unapproved, unrelated changes will be documented. Open a pull request describing what changed and how you tested it. Review and document approved changes before transferring them to the official project.
+
+
+## Repository layout
+
+- [Frontend](Frontend/): website source and assets.
+- [Documentation](Documentation/): project documentation, policies and wireframes.
+
+Root HTML files are compatibility redirects for GitHub Pages. Edit website source in Frontend, not the redirects.
