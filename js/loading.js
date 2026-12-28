@@ -64,26 +64,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const form = document.querySelector('.auth-form');
     if (!form) return;
     const fields = [...form.querySelectorAll('input')];
-    const notice = document.querySelector('#leave-notice');
     const status = document.querySelector('#auth-status');
-    let destination = 'index.html', leaving = false;
     const dirty = () => fields.some(input => input.value.length > 0);
     function guard(event) {
-        if (dirty() && !leaving) { event.preventDefault(); event.returnValue = ''; }
+        if (!dirty()) return;
+        event.preventDefault();
+        event.returnValue = true;
     }
-    window.addEventListener('beforeunload', guard);
-    document.addEventListener('click', event => {
-        const a = event.target.closest('a[href]');
-        if (!a || !dirty() || leaving || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault(); destination = a.href;
-        notice.hidden = false; notice.querySelector('button').focus();
-    });
-    notice.querySelector('[data-stay]').addEventListener('click', () => {
-        notice.hidden = true; fields[0].focus();
-    });
-    notice.querySelector('[data-discard]').addEventListener('click', () => {
-        leaving = true; form.reset(); location.href = destination;
-    });
+    function syncGuard() {
+        if (dirty()) window.addEventListener('beforeunload', guard);
+        else window.removeEventListener('beforeunload', guard);
+    }
+    form.addEventListener('input', syncGuard);
+    form.addEventListener('change', syncGuard);
+    window.addEventListener('pageshow', syncGuard);
+    syncGuard();
     form.addEventListener('submit', event => {
         event.preventDefault();
         const username = fields[0].value.trim();
@@ -95,6 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         try { localStorage.setItem(key, username); }
         catch (_) { status.textContent = 'Browser storage is unavailable. Enable it to continue.'; return; }
-        leaving = true; form.reset(); location.href = 'index.html';
+        window.removeEventListener('beforeunload', guard);
+        form.reset(); location.href = 'index.html';
     });
 });
