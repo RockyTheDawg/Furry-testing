@@ -495,6 +495,4 @@ nav .auth-nav a { padding: .55rem 1rem; border: 1px solid var(--color-orange-dar
 .auth-form input { width: 100%; min-height: 44px; }
 .auth-form button { width: 100%; }
 .auth-card [hidden] { display: none; }
-#leave-notice { margin-top: 1rem; padding: 1rem; border: 1px solid var(--color-grey-light); border-radius: .5rem; }
-#leave-notice button { margin: .25rem; }
 @media (min-width: 1600px) { .auth-page { width: min(100% - 4rem, 38rem); } .auth-form input, .auth-card button { min-height: 56px; } }
