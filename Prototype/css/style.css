@@ -496,3 +496,17 @@ nav .auth-nav a { padding: .55rem 1rem; border: 1px solid var(--color-orange-dar
 .auth-form button { width: 100%; }
 .auth-card [hidden] { display: none; }
 @media (min-width: 1600px) { .auth-page { width: min(100% - 4rem, 38rem); } .auth-form input, .auth-card button { min-height: 56px; } }
+
+/* Inline navigation login: reveal to the left, wrap on smaller screens. */
+nav .auth-nav { min-width: 0; max-width: 100%; }
+nav .nav-login { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem; max-width: 100%; }
+nav #nav-login-fields { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; animation: nav-login-reveal .25s ease-out; }
+nav #nav-login-fields[hidden] { display: none; }
+nav .nav-login input { width: 10rem; min-width: 0; max-width: 100%; min-height: 44px; padding: .6rem .8rem; border: 1px solid #b9b1a9; border-radius: .35rem; background: var(--color-white); color: var(--color-black); font: inherit; }
+nav .nav-login button { min-width: 8rem; }
+.nav-login-status { flex-basis: 100%; text-align: right; font-size: .8rem; }
+.nav-login-status:empty { display: none; }
+@keyframes nav-login-reveal { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+@media (max-width: 1023px) { nav .auth-nav:has(#nav-login-fields:not([hidden])) { flex-basis: 100%; } nav .nav-login { width: 100%; } nav #nav-login-fields { flex: 1 1 100%; } nav .nav-login input { flex: 1 1 10rem; } }
+@media (min-width: 1600px) { nav .nav-login input { min-height: 56px; width: 13rem; } }
+@media (prefers-reduced-motion: reduce) { nav #nav-login-fields { animation: none; } }

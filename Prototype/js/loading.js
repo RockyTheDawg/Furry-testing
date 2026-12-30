@@ -58,7 +58,67 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             item.append(logout);
         } else {
-            link('Log in', 'login.html'); link('Sign up', 'signup.html');
+            const inline = document.createElement('form');
+            inline.className = 'nav-login';
+            inline.method = 'post';
+            const panel = document.createElement('div');
+            panel.id = 'nav-login-fields';
+            panel.hidden = true;
+            panel.innerHTML = '<input type="email" aria-label="Email" placeholder="Email" required disabled autocomplete="off"><input type="password" aria-label="Password" placeholder="Password" required disabled autocomplete="off"><a href="signup.html">Sign up</a>';
+            const trigger = document.createElement('button');
+            trigger.type = 'button';
+            trigger.textContent = 'Login/Signup';
+            trigger.setAttribute('aria-controls', panel.id);
+            trigger.setAttribute('aria-expanded', 'false');
+            const status = document.createElement('span');
+            status.className = 'nav-login-status';
+            status.setAttribute('role', 'status');
+            inline.append(panel, trigger, status);
+            item.append(inline);
+            const inputs = [...panel.querySelectorAll('input')];
+            const dirty = () => inputs.some(input => input.value.length > 0);
+            function guard(event) {
+                if (dirty()) { event.preventDefault(); event.returnValue = true; }
+            }
+            function syncGuard() {
+                if (dirty()) window.addEventListener('beforeunload', guard);
+                else window.removeEventListener('beforeunload', guard);
+            }
+            inline.addEventListener('input', syncGuard);
+            inline.addEventListener('change', syncGuard);
+            trigger.addEventListener('click', () => {
+                if (!panel.hidden) return;
+                panel.hidden = false;
+                inputs.forEach(input => input.disabled = false);
+                trigger.textContent = 'Submit';
+                trigger.type = 'submit';
+                trigger.setAttribute('aria-expanded', 'true');
+                status.textContent = 'Demo only. Use fictional credentials.';
+                inputs[0].focus();
+            });
+            inline.addEventListener('submit', event => {
+                event.preventDefault();
+                if (panel.hidden || !inline.reportValidity()) return;
+                if (!inputs[1].value.trim()) { status.textContent = 'Enter a password.'; return; }
+                try { localStorage.setItem(key, 'Demo user'); }
+                catch (_) { status.textContent = 'Browser storage unavailable.'; return; }
+                inline.reset();
+                syncGuard();
+                location.href = 'index.html';
+            });
+            inline.addEventListener('keydown', event => {
+                if (event.key !== 'Escape' || panel.hidden) return;
+                if (dirty() && !window.confirm('Discard entered information?')) return;
+                inline.reset();
+                syncGuard();
+                panel.hidden = true;
+                inputs.forEach(input => input.disabled = true);
+                trigger.type = 'button';
+                trigger.textContent = 'Login/Signup';
+                trigger.setAttribute('aria-expanded', 'false');
+                status.textContent = '';
+                trigger.focus();
+            });
         }
     }
     const form = document.querySelector('.auth-form');
