@@ -21,3 +21,10 @@ From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and
 ## Contributing
 
 Keep changes focused on FurMeet testing. Unapproved, unrelated changes will be documented. Open a pull request describing what changed and how you tested it. Review and document approved changes before transferring them to the official project.
+
+
+## Repository layout
+
+- [Frontend](Frontend/): website source and assets.
+- [Documentation](Documentation/): policies and wireframes.
+- Root HTML files redirect existing GitHub Pages page URLs to Frontend. Publish main / (root).
