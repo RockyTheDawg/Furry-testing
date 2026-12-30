@@ -64,16 +64,20 @@ document.addEventListener('DOMContentLoaded', () => {
             const panel = document.createElement('div');
             panel.id = 'nav-login-fields';
             panel.hidden = true;
-            panel.innerHTML = '<input type="email" aria-label="Email" placeholder="Email" required disabled autocomplete="off"><input type="password" aria-label="Password" placeholder="Password" required disabled autocomplete="off"><a href="signup.html">Sign up</a>';
+            panel.innerHTML = '<input type="text" aria-label="Username" placeholder="Username" required disabled autocomplete="off"><input type="password" aria-label="Password" placeholder="Password" required disabled autocomplete="off">';
             const trigger = document.createElement('button');
             trigger.type = 'button';
-            trigger.textContent = 'Login/Signup';
+            trigger.textContent = 'Login';
             trigger.setAttribute('aria-controls', panel.id);
             trigger.setAttribute('aria-expanded', 'false');
             const status = document.createElement('span');
             status.className = 'nav-login-status';
             status.setAttribute('role', 'status');
-            inline.append(panel, trigger, status);
+            const signup = document.createElement('a');
+            signup.href = 'signup.html';
+            signup.textContent = 'Sign up';
+            signup.className = 'nav-signup';
+            inline.append(panel, trigger, signup, status);
             item.append(inline);
             const inputs = [...panel.querySelectorAll('input')];
             const dirty = () => inputs.some(input => input.value.length > 0);
@@ -86,11 +90,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             inline.addEventListener('input', syncGuard);
             inline.addEventListener('change', syncGuard);
-            trigger.addEventListener('click', () => {
+            trigger.addEventListener('click', event => {
                 if (!panel.hidden) return;
+                event.preventDefault();
                 panel.hidden = false;
                 inputs.forEach(input => input.disabled = false);
-                trigger.textContent = 'Submit';
+                trigger.textContent = 'Login';
                 trigger.type = 'submit';
                 trigger.setAttribute('aria-expanded', 'true');
                 status.textContent = 'Demo only. Use fictional credentials.';
@@ -99,8 +104,8 @@ document.addEventListener('DOMContentLoaded', () => {
             inline.addEventListener('submit', event => {
                 event.preventDefault();
                 if (panel.hidden || !inline.reportValidity()) return;
-                if (!inputs[1].value.trim()) { status.textContent = 'Enter a password.'; return; }
-                try { localStorage.setItem(key, 'Demo user'); }
+                if (!inputs[0].value.trim() || !inputs[1].value.trim()) { status.textContent = 'Enter a username and password.'; return; }
+                try { localStorage.setItem(key, inputs[0].value.trim()); }
                 catch (_) { status.textContent = 'Browser storage unavailable.'; return; }
                 inline.reset();
                 syncGuard();
@@ -114,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 panel.hidden = true;
                 inputs.forEach(input => input.disabled = true);
                 trigger.type = 'button';
-                trigger.textContent = 'Login/Signup';
+                trigger.textContent = 'Login';
                 trigger.setAttribute('aria-expanded', 'false');
                 status.textContent = '';
                 trigger.focus();
