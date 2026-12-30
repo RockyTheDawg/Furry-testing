@@ -2,7 +2,7 @@
 
 FurMeet aims to help people in the furry community find local meetups, conventions and groups. This repository is a place to try changes before they reach the official FurMeet project.
 
-[Visit the testing site](https://rockythedawg.github.io/Furry-testing/) · [About FurMeet](https://rockythedawg.github.io/Furry-testing/Frontend/about.html)
+Visit the testing site [here](https://rockythedawg.github.io/Furry-testing/)
 
 **Use fictional details when testing.** The site is a prototype. Live event listings and account services may be unavailable. Never enter a real password.
 
