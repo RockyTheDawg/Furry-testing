@@ -30,9 +30,10 @@
 }());
 
 
-/* Demo account UI only: never store or transmit passwords. */
+/* Local account UI: never store or transmit passwords. */
 document.addEventListener('DOMContentLoaded', () => {
-    const key = 'furmeet-demo-user';
+    const key = 'furmeet-local-user';
+    try { localStorage.removeItem('furmeet-demo-user'); } catch (_) {}
     let user = '';
     try { user = localStorage.getItem(key) || ''; } catch (_) {}
     const old = document.querySelector('nav .MenuRight > button');
@@ -61,6 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const inline = document.createElement('form');
             inline.className = 'nav-login';
             inline.method = 'post';
+            inline.autocomplete = 'off';
             const panel = document.createElement('div');
             panel.id = 'nav-login-fields';
             panel.hidden = true;
@@ -88,6 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (dirty()) window.addEventListener('beforeunload', guard);
                 else window.removeEventListener('beforeunload', guard);
             }
+            document.querySelectorAll('nav a[href="index.html"], nav a[href="groups.html"]').forEach(a => a.addEventListener('click', () => { inline.reset(); syncGuard(); }));
             inline.addEventListener('input', syncGuard);
             inline.addEventListener('change', syncGuard);
             trigger.addEventListener('click', event => {
@@ -139,6 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (dirty()) window.addEventListener('beforeunload', guard);
         else window.removeEventListener('beforeunload', guard);
     }
+    document.querySelectorAll('nav a[href="index.html"], nav a[href="groups.html"]').forEach(a => a.addEventListener('click', () => { form.reset(); window.removeEventListener('beforeunload', guard); }));
     form.addEventListener('input', syncGuard);
     form.addEventListener('change', syncGuard);
     window.addEventListener('pageshow', syncGuard);

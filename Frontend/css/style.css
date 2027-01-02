@@ -482,7 +482,7 @@ select:focus, a:focus, button:focus, input:focus { outline: 3px solid var(--colo
 }
 
 
-/* Dedicated demo login and signup pages */
+/* Dedicated login and signup pages */
 nav .auth-nav { position: static; margin-left: auto; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 nav .auth-nav a { padding: .55rem 1rem; border: 1px solid var(--color-orange-dark); border-radius: .35rem; min-height: 44px; }
 .auth-page { width: min(100% - 2rem, 30rem); margin: 2rem auto; }
@@ -517,3 +517,7 @@ nav .nav-login .nav-signup { display: inline-flex; align-items: center; white-sp
 nav .nav-login button { background: var(--color-white); color: var(--color-black); border-color: var(--color-grey-light); }
 nav .nav-login .nav-signup:hover { background: var(--color-orange-dark); }
 @media (max-width: 600px) { nav .nav-login { gap: .5rem; } nav .nav-login input { flex-basis: 100%; } }
+
+/* Account inputs retain a subtle accessible focus indicator. */
+nav #logo { display: block; cursor: default; }
+.auth-form input:focus, nav .nav-login input:focus { outline: none; border-color: #777; box-shadow: 0 0 0 1px #777; }

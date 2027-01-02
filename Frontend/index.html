@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <script src="js/loading.js"></script>
     <meta name="title" content="Furmet- Testing site">
-    <meta name="description" content="This is a test version of 'furmeet' and anything done is a prototype.">
+    <meta name="description" content="Find FurMeets near you!">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Furmet- Testing site">
-    <meta property="og:description" content="This is a test version of 'furmeet' and anything done is a prototype.">
+    <meta property="og:description" content="Find FurMeets near you!">
     <meta property="og:image" content="https://rockythedawg.github.io/Furry-testing/Frontend/img/logo.png">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Furmet- Testing site">
-    <meta name="twitter:description" content="This is a test version of 'furmeet' and anything done is a prototype.">
+    <meta name="twitter:description" content="Find FurMeets near you!">
     <meta name="twitter:image" content="https://rockythedawg.github.io/Furry-testing/Frontend/img/logo.png">
     <meta name="author" content="SkylerBanditFox, ADD YOUR NAME HERE">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,24 +27,10 @@
 <body>
     <nav>
         <ul>
-            <li><a href="index.html"><img id="logo" src="img/logo.png" alt="FurMeet Logo"></a></li>
+            <li><img id="logo" src="img/logo.png" alt="FurMeet Logo"></li>
             <li><a href="index.html">Home</a></li>
             <li><a href="groups.html">Browse Groups</a></li>
             <li class="MenuRight"><button type="button" onclick="window.location.href='login.html';">Log In/Sign Up </button></li>
-            <!-- only display if no cookie and login clicked-->
-            <div id="login-menu" style="display:none;">
-                <form>
-                    <input type="text" name="username" placeholder="Username">
-                    <input type="password" name="password" placeholder="Password">
-                    <button type="submit">Log In</button>
-                </form>
-                <button type="button" onclick="document.getElementById('login-menu').style.display='none';">Cancel</button>
-            </div>
-            <!--Hidden until logged in-->
-            <div id="user-menu" style="display:none;">
-                <li><a href="profile.html">Profile</a></li>
-                <li><a href="logout.html">Log Out</a></li>
-            </div>
         </ul>
     </nav>
 
