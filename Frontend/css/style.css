@@ -516,6 +516,4 @@ nav .nav-login button { min-width: 0; }
 nav .nav-login .nav-signup { display: inline-flex; align-items: center; white-space: nowrap; background: var(--color-orange); color: var(--color-white); border-color: var(--color-orange); }
 nav .nav-login button { background: var(--color-white); color: var(--color-black); border-color: var(--color-grey-light); }
 nav .nav-login .nav-signup:hover { background: var(--color-orange-dark); }
-nav .nav-login input:focus, .auth-form input:focus { outline: none; border-color: #b9b1a9; }
-nav .nav-login input:focus-visible, .auth-form input:focus-visible { box-shadow: 0 0 0 1px var(--color-grey); }
 @media (max-width: 600px) { nav .nav-login { gap: .5rem; } nav .nav-login input { flex-basis: 100%; } }
