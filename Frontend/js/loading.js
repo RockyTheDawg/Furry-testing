@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const panel = document.createElement('div');
             panel.id = 'nav-login-fields';
             panel.hidden = true;
-            panel.innerHTML = '<input type="text" aria-label="Username" placeholder="Username" required disabled autocomplete="off"><input type="password" aria-label="Password" placeholder="Password" required disabled autocomplete="off">';
+            panel.innerHTML = '<input type="text" aria-label="Username" placeholder="Username" required disabled autocomplete="off">';
             const trigger = document.createElement('button');
             trigger.type = 'button';
             trigger.textContent = 'Login';
@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
             signup.href = 'signup.html';
             signup.textContent = 'Sign up';
             signup.className = 'nav-signup';
-            inline.append(panel, trigger, signup, status);
+            inline.append(signup, panel, trigger, status);
             item.append(inline);
             const inputs = [...panel.querySelectorAll('input')];
             const dirty = () => inputs.some(input => input.value.length > 0);
@@ -98,13 +98,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 trigger.textContent = 'Login';
                 trigger.type = 'submit';
                 trigger.setAttribute('aria-expanded', 'true');
-                status.textContent = 'Demo only. Use fictional credentials.';
                 inputs[0].focus();
             });
             inline.addEventListener('submit', event => {
                 event.preventDefault();
                 if (panel.hidden || !inline.reportValidity()) return;
-                if (!inputs[0].value.trim() || !inputs[1].value.trim()) { status.textContent = 'Enter a username and password.'; return; }
+                if (!inputs[0].value.trim()) { status.textContent = 'Enter a username.'; return; }
                 try { localStorage.setItem(key, inputs[0].value.trim()); }
                 catch (_) { status.textContent = 'Browser storage unavailable.'; return; }
                 inline.reset();
@@ -147,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
     form.addEventListener('submit', event => {
         event.preventDefault();
         const username = fields[0].value.trim();
-        if (!username || !fields[1].value.trim()) {
+        if (!username || (fields[1] && !fields[1].value.trim())) {
             status.textContent = 'Enter a username and password.'; return;
         }
         if (fields[2] && fields[1].value !== fields[2].value) {
