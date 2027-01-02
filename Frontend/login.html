@@ -20,31 +20,17 @@
 <body>
     <nav>
         <ul>
+            <li><img id="logo" src="img/logo.png" alt="FurMeet Logo"></li>
             <li><a href="index.html">Home</a></li>
             <li><a href="groups.html">Browse Groups</a></li>
-            <li class="MenuRight"><button type="button" onclick="window.location.href='login.html';">Log In/Sign Up </button></li>
-            <!-- only display if no cookie and login clicked-->
-            <div id="login-menu" style="display:none;">
-                <form>
-                    <input type="text" name="username" placeholder="Username">
-                    <input type="password" name="password" placeholder="Password">
-                    <button type="submit">Log In</button>
-                </form>
-                <button type="button" onclick="document.getElementById('login-menu').style.display='none';">Cancel</button>
-            </div>
-            <!--Hidden until logged in-->
-            <div id="user-menu" style="display:none;">
-                <li><a href="profile.html">Profile</a></li>
-                <li><a href="logout.html">Log Out</a></li>
-            </div>
         </ul>
     </nav>
 
-        <main class="auth-page">
+    <main class="auth-page">
         <section class="auth-card">
             <h1>Log in to FurMeet</h1>
             <div class="auth-tabs"><a href="login.html" aria-current="page">Log in</a><a href="signup.html">Sign up</a></div>
-            <form class="auth-form" method="post">
+            <form class="auth-form" method="post" autocomplete="off">
                 <label for="username">Username</label>
                 <input id="username" type="text" autocomplete="off" required>
                 <label for="password">Password</label>
