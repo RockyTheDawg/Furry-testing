@@ -22,21 +22,6 @@
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="groups.html">Browse Groups</a></li>
-            <li class="MenuRight"><button type="button" onclick="window.location.href='login.html';">Log In/Sign Up </button></li>
-            <!-- only display if no cookie and login clicked-->
-            <div id="login-menu" style="display:none;">
-                <form>
-                    <input type="text" name="username" placeholder="Username">
-                    <input type="password" name="password" placeholder="Password">
-                    <button type="submit">Log In</button>
-                </form>
-                <button type="button" onclick="document.getElementById('login-menu').style.display='none';">Cancel</button>
-            </div>
-            <!--Hidden until logged in-->
-            <div id="user-menu" style="display:none;">
-                <li><a href="profile.html">Profile</a></li>
-                <li><a href="logout.html">Log Out</a></li>
-            </div>
         </ul>
     </nav>
 
